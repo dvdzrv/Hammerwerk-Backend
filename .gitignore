@@ -1,2 +1,5 @@
 .idea
 .venv
+scraper/playlist.json
+scraper/url.txt
+player/chrome-profile
