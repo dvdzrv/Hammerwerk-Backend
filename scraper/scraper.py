@@ -11,10 +11,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
-with open("../scraper/url.txt", "r") as url:
+with open("url.txt", "r") as url:
     PLAYLIST_URL = url.read()
 
-OUTPUT_JSON = "../scraper/playlist.json"
+OUTPUT_JSON = "./playlist.json"
 
 TRACK_LINK_SELECTOR = 'a[data-testid="internal-track-link"][href^="/track/"]'
 DURATION_RE = re.compile(r"^\d{1,2}:\d{2}(?::\d{2})?$")

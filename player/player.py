@@ -13,7 +13,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-CURRENTLY_PLAYING_URL = "http://localhost:8000/currently_playing"
+CURRENTLY_PLAYING_URL = "https://api.sostrv.org/current_song"
 REQUEST_INTERVAL_SECONDS = 5
 PAGE_LOAD_TIMEOUT_SECONDS = 30
 PLAY_BUTTON_TIMEOUT_SECONDS = 20

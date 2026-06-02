@@ -1,4 +1,5 @@
 #This program times the execution of scraping, playing and voting
+import os
 from datetime import datetime, date
 import time
 import sys
@@ -70,12 +71,17 @@ def run_scraper_once_per_day(last_scraper_run: date | None):
 
 
 def main():
-    last_scraper_run = datetime.today()
+    last_scraper_run = None # datetime.today()
+
+    start_hour = int(os.environ.get("START_HOUR", 10))
+    start_minute = int(os.environ.get("START_MINUTE", 0))
+    end_hour = int(os.environ.get("END_HOUR", 15))
+    end_minute = int(os.environ.get("END_MINUTE", 59))
 
     while True:
-        wait_until(23, 52)
+        wait_until(start_hour, start_minute)
 
-        run_voting_server_until(23, 59)
+        run_voting_server_until(end_hour, end_minute)
 
         last_scraper_run = run_scraper_once_per_day(last_scraper_run)
 
